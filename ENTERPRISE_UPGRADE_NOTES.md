@@ -1,0 +1,1 @@
+Added responsive patches, error handling, scroll-top, deployment hardening.

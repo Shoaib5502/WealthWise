@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="theme-color" content="#7c6af7"/>
+  <meta name="description" content="WealthWise — Your personal finance OS. Budget, invest, track goals, beat debt."/>
+  <title>WealthWise — Master Your Money</title>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/main.css"/>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <!-- ===== AUTH SCREEN ===== -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-box">
+      <div class="auth-logo">
+        <div class="auth-logo-icon">₿</div>
+        <div class="auth-logo-text">WealthWise</div>
+        <div class="auth-logo-sub">Your Personal Finance OS</div>
+      </div>
+      <div id="auth-form-area"></div>
+    </div>
+    <div class="auth-footer">No account needed · All data stays on your device · Free forever</div>
+  </div>
+
+  <!-- ===== APP SHELL ===== -->
+  <div id="app-shell" style="display:none;">
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">₿</span>
+        <span class="logo-text">WealthWise</span>
+        <button class="icon-btn" id="alert-btn" title="Smart Alerts" onclick="showAlertsPanel()">🔔</button>
+        <button class="icon-btn" id="theme-toggle" title="Toggle theme">🌙</button>
+      </div>
+
+      <div class="user-pill" id="user-pill">
+        <div class="user-avatar" id="user-avatar">?</div>
+        <div class="user-info">
+          <div class="user-name" id="user-name-display">—</div>
+          <div class="user-score" id="user-score-display">Score: —</div>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link active" data-page="dashboard"><span class="nav-icon">🏠</span>Dashboard</a></li>
+        <li><a href="#" class="nav-link" data-page="budget"><span class="nav-icon">📊</span>Budget</a></li>
+        <li><a href="#" class="nav-link" data-page="expenses"><span class="nav-icon">💳</span>Expenses</a></li>
+        <li><a href="#" class="nav-link" data-page="invest"><span class="nav-icon">📈</span>Invest</a></li>
+        <li><a href="#" class="nav-link" data-page="stocks"><span class="nav-icon">🌐</span>Markets</a></li>
+        <li><a href="#" class="nav-link" data-page="goals"><span class="nav-icon">🎯</span>Goals</a></li>
+        <li><a href="#" class="nav-link" data-page="debt"><span class="nav-icon">🔗</span>Debt</a></li>
+        <li><a href="#" class="nav-link" data-page="networth"><span class="nav-icon">💎</span>Net Worth</a></li>
+        <li><a href="#" class="nav-link" data-page="subscriptions"><span class="nav-icon">🔄</span>Subscriptions</a></li>
+        <li><a href="#" class="nav-link" data-page="emergency"><span class="nav-icon">🛡️</span>Emergency</a></li>
+        <li><a href="#" class="nav-link" data-page="settings"><span class="nav-icon">⚙️</span>Settings</a></li>
+      </ul>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-label">💡 TODAY'S TIP</span>
+          <p id="tip-text">Loading wisdom...</p>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile top bar -->
+    <div class="mobile-topbar" id="mobile-topbar">
+      <button class="hamburger" id="hamburger">☰</button>
+      <div class="mobile-logo">WealthWise</div>
+      <div style="display:flex;gap:6px;">
+        <button class="icon-btn" onclick="showAlertsPanel()" style="font-size:16px;">🔔</button>
+        <button class="icon-btn" id="theme-toggle-mobile" style="font-size:14px;">🌙</button>
+      </div>
+    </div>
+
+    <!-- Sidebar overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main content -->
+    <main class="main-content" id="main-content"></main>
+
+    <!-- Mobile bottom nav -->
+    <nav class="bottom-nav">
+      <a href="#" class="bnav-item active" data-page="dashboard"><span>🏠</span><span>Home</span></a>
+      <a href="#" class="bnav-item" data-page="budget"><span>📊</span><span>Budget</span></a>
+      <a href="#" class="bnav-item" data-page="expenses"><span>💳</span><span>Expenses</span></a>
+      <a href="#" class="bnav-item" data-page="goals"><span>🎯</span><span>Goals</span></a>
+      <a href="#" class="bnav-item" data-page="settings"><span>⚙️</span><span>More</span></a>
+    </nav>
+  </div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:9999;display:none;"></canvas>
+
+  <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+  <!-- Core Data Layer -->
+  <script src="js/data.js"></script>
+
+  <!-- NEW FEATURE MODULES -->
+  <script src="js/notifications.js"></script>
+  <script src="js/backup.js"></script>
+  <script src="js/recurring.js"></script>
+  <script src="js/insights.js"></script>
+
+  <!-- Page Modules -->
+  <script src="js/dashboard.js"></script>
+  <script src="js/budget.js"></script>
+  <script src="js/invest.js"></script>
+  <script src="js/stocks.js"></script>
+  <script src="js/goals.js"></script>
+  <script src="js/emergency.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/settings.js"></script>
+
+  <!-- App Router -->
+  <script src="js/app.js"></script>
+<script src='js/ai_insights.js'></script><script src='js/portfolio_tracker.js'></script><script src='js/csv_tools.js'></script></body>
+</html>

@@ -1,0 +1,45 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Node modules (if using build tools later)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build outputs
+dist/
+build/
+
+# Temp files
+*.tmp
+*.temp
+.cache/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+Thumbs.db
+desktop.ini
+
+# User data (local only)
+backup/
+*.backup
+*.bak
+
+# Credentials (NEVER commit real keys!)
+credentials.json
+.emailjs-key
+.twilio-config
+personal-data.json
